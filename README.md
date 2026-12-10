@@ -421,3 +421,48 @@ A future Express + TypeScript + Prisma + MySQL implementation should retain:
 - append-only activity logging
 - independent admin and resident check-in permissions
 - opaque, unique QR room tokens rather than database IDs
+
+## Development and Test Commands
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm test
+npm run test:e2e
+npm run preview
+```
+
+## Environment Variables
+
+The application has no required environment variables. For a specific public QR base URL, set:
+
+```text
+VITE_APP_URL=https://your-deployment.example
+```
+
+Configure this in Vercel Project Settings under Environment Variables. If it is unset, QR URLs use `window.location.origin`, so they follow the actual deployed domain and never require a hardcoded production hostname.
+
+## Vercel Deployment
+
+Deploy the repository's frontend directory as the Vercel project root. The included `vercel.json` rewrites all paths to `index.html`, allowing direct access and refreshes for admin, resident, and dynamic QR routes.
+
+Recommended Vercel settings:
+
+- Framework preset: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
+
+After deployment, directly open and refresh routes such as `/admin/employees` and a room QR URL. Physical QR-camera verification must be performed on a mobile HTTPS device.
+
+## Prototype Security and Backend Limitations
+
+This repository is a frontend prototype:
+
+- Authentication is not production-grade.
+- LocalStorage is not a server database and can be cleared or modified by the browser user.
+- OTP `123456` is development-only; no SMS or email is sent.
+- QR tokens plus static OTP do not provide strong identity verification.
+- Room capacity and transfer operations are not protected by database transactions or distributed concurrency controls.
+
+A future backend should provide server-side eligibility checks, JWT authentication and role authorization, Zod validation, Argon2, Prisma/MySQL transactions, secure OTP generation and delivery, QR token validation, rate limiting, append-only audit logging, employee CMS synchronization, and centralized API error handling.

@@ -3,7 +3,7 @@ import type { StoreData, Employee, Camp, Building, Room, Assignment, ActivityLog
 const camps: Camp[] = [
   { id: 'camp-1', name: 'Al Quoz Camp', code: 'AQC', location: 'Al Quoz Industrial Area', active: true },
   { id: 'camp-2', name: 'Jebel Ali Camp', code: 'JAC', location: 'Jebel Ali', active: true },
-  { id: 'camp-3', name: 'Sonapur Camp', code: 'SOC', location: 'Sonapur', active: true },
+  { id: 'camp-3', name: 'HRM Camp', code: 'SOC', location: 'Sonapur', active: true },
 ]
 const buildings: Building[] = [
   { id: 'b-1', campId: 'camp-1', name: 'Building A', code: 'A', active: true },
